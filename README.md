@@ -1,78 +1,49 @@
-# Window Warriors & Home Services — Website
+# Orca Water Co website (orcawaterusa.com)
 
-A static site (no build step, no server required) for Window Warriors & Home Services, Houston TX.
+A rebuild of the live site at https://www.orcawaterusa.com, made from the live pages on Dec 5, 2026.
+Same pages, wording, layout, colors (Tailwind) and scripts. Built with Astro + Tailwind CSS v4.
 
-```
-index.html      Main page
-css/style.css   Styles
-js/main.js      Nav, animations, gallery lightbox, FAQ, quote form
-assets/         Logo + optimized photos used on the site
-Media/          Raw source photos (not deployed — see .gitignore)
-```
-
-## Preview locally
-
-Just open `index.html` in a browser — no build step needed. Or run a tiny local server so relative paths behave exactly like they will in production:
+## Run it
 
 ```bash
-python3 -m http.server 8000
+npm install
+npm run dev        # http://localhost:4321
+npm run build      # static site in dist/
 ```
 
-Then visit `http://localhost:8000`.
+`dist/` is already built in this folder, so it can be uploaded to any static host as-is.
+On Vercel, import the folder or repo and it detects Astro automatically.
 
-## Deploy — pick one
+## Where things are
 
-### Option A: Netlify Drop (fastest, no account needed to try it)
+| What | Where |
+| --- | --- |
+| Page bodies (one file per page, English and Spanish) | `src/content/*.html`. Line 1 holds the page title, description and structured data. |
+| Header menu, footer, mobile call bar (both languages) | `src/components/Nav.astro`, `src/components/Footer.astro`, text in `src/data/i18n.ts` |
+| `<head>` tags, business schema, Google Analytics, Meta Pixel | `src/layouts/Layout.astro` |
+| Brand colors, buttons, shared styles | `src/styles/global.css` |
+| GoHighLevel lead forms (homepage EN/ES, trade page) | `src/data/forms.ts`: paste each embed code there |
+| Logos, product photos, hero video, product PDFs | `public/images`, `public/videos`, `public/infosheets` |
 
-1. Go to **https://app.netlify.com/drop**
-2. Drag the whole `Window Warriors Website` folder (except `Media/`, which isn't needed) into the browser window
-3. You'll get a live `*.netlify.app` URL instantly
+## Lead forms (GoHighLevel)
 
-To keep the site (and later attach your domain), create a free Netlify account when prompted — the drop-deployed site can be claimed into your account afterward.
+The old forms posted to a server script that wasn't recoverable, so they're replaced with GoHighLevel slots.
+Open `src/data/forms.ts` and paste each GoHighLevel embed code into `contact`, `contact-es` (optional, falls back to the English form) and `trade`, then rebuild.
+The "Orca Water Co Website Form" is installed in all three slots (Spanish homepage reuses it). If a slot is emptied, that spot shows a call/email box. In GoHighLevel, set each form's redirect to `/thank-you/` (or `/es/thank-you/`) so the existing thank-you pages and conversion tracking keep working.
 
-### Option B: Netlify, connected to GitHub (best for ongoing edits)
+## Product photos
 
-1. Push this folder to a GitHub repository (see **Push to GitHub** below)
-2. At **https://app.netlify.com**, click **Add new site → Import an existing project**
-3. Pick the repo. Build settings are already configured in `netlify.toml` (publish directory `.`, no build command needed)
-4. Deploy — every future `git push` auto-deploys
+The Orca-branded product renders (7-stage RO, single-tank softener, softener + carbon, salt-free conditioner, carbon filter, city-water dual tank, iron & sulfur system) replace the old Honest Water Co images in `public/images/products/orca-*.webp`. They also fill the empty dual-tank image on the trade page. Still on the old photos: Complete Home System, Well Water Dual Tank, 5-Stage RO, UV sterilizer and pre-sediment filter.
 
-### Option C: GitHub Pages (free, no third-party account beyond GitHub)
+To add a page, drop a new `.html` file in `src/content/` with the same meta line at the top.
 
-1. Push this folder to a GitHub repository (see **Push to GitHub** below)
-2. In the repo on GitHub: **Settings → Pages**
-3. Under **Source**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`
-4. Save — GitHub gives you a `https://<username>.github.io/<repo>/` URL within a minute or two
+## Known issues copied from the live site (to fix in phase 2)
 
-### Option D: Vercel
-
-1. Push this folder to a GitHub repository (see **Push to GitHub** below)
-2. At **https://vercel.com/new**, import the repo
-3. Framework preset: **Other** (it's static — no build command, no output directory needed)
-4. Deploy
-
-## Push to GitHub
-
-```bash
-cd "Window Warriors Website"
-gh repo create window-warriors-website --public --source=. --remote=origin --push
-```
-
-(If you don't have the `gh` CLI, create an empty repo at github.com/new instead, then:)
-
-```bash
-git remote add origin https://github.com/<your-username>/window-warriors-website.git
-git branch -M main
-git push -u origin main
-```
-
-## Connecting your real domain (windowwarriorservices.com)
-
-Once deployed on Netlify, Vercel, or GitHub Pages, each platform gives you a **Custom domain** section in its dashboard:
-
-1. Add `windowwarriorservices.com` (and `www.windowwarriorservices.com`) as a custom domain on the host
-2. The host will show you DNS records to add (usually an `A` record or `CNAME`)
-3. Log into your domain registrar (wherever the domain is currently registered/managed) and add those records
-4. DNS changes can take anywhere from a few minutes to 24–48 hours to propagate
-
-This step has to happen in your registrar's dashboard with your own login, so it isn't something that can be scripted from here — but each host's custom-domain flow walks you through it screen by screen.
+- **Gallery photos are gone.** All 30 gallery photos load from orcablue.com, which is now a parked domain listed for sale. The originals are needed to restore the gallery.
+- **Most Spanish pages don't exist.** Only 7 Spanish pages exist (home, products, privacy, terms, warranty, thank-you), but the Spanish menu and footer link to about 25 more (cities, gallery, trade, resources, product pages), which 404.
+- **Header "Contact Us" button does nothing on 26 pages.** It links to `#contact`, which only exists on the homepage and some product pages.
+- **Missing files:** `/images/og-image.png` (link preview image for Facebook, texts, etc.) and `/images/water-pattern.svg` (background pattern on gallery and trade).
+- **Google Analytics uses the placeholder ID `G-XXXXXXXXXX`,** so no traffic is tracked. The Meta Pixel (1732909397972490) is real and kept.
+- **`/products/tankless-ro/`** is an unlisted copy of the 7-stage RO page.
+- **Text issues spotted:** Terms of Service says disputes go to "Wake County, Texas" (Wake County is in North Carolina; Houston is Harris County). "Houston–Conroe–Sugar Land Houston Metro" repeats "Houston". Several product descriptions end with ". lifetime warranty." in lowercase. Spanish terms say "recurrenter" (typo), the Spanish warranty has the English word "remainder", and the Spanish footer leaves "Reverse Osmosis" and "Pre-Filters" in English.
+- **Fixed already:** the empty dual-tank image on the trade page; the broken `/api/submit/` forms (now GoHighLevel slots). Owner names (and the owner schema, which used a leftover `#elvis-cueva` ID) are removed site-wide for privacy; installs are described as done by "our own team".
