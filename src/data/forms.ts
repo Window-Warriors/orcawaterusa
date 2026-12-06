@@ -73,11 +73,16 @@ const fallback = (es: boolean) => `
 </div>`;
 
 /** Replace {{GHL_FORM:key}} tokens in a page body with the embed (or the fallback). */
+// Homepage hero copy of the same form (its own iframe id so GoHighLevel can size both).
+GHL_FORMS.hero = GHL_FORMS.contact
+  .replaceAll('inline-fo3ff423jPnf4fuJJskK', 'inline-fo3ff423jPnf4fuJJskK-hero')
+  .replace('height:964px', 'height:520px');
+
 export function injectForms(body: string): string {
   return body.replace(/\{\{GHL_FORM:([\w-]+)\}\}/g, (_, key: string) => {
     const es = key.endsWith('-es');
     const embed = GHL_FORMS[key]?.trim() || (es ? GHL_FORMS['contact']?.trim() : '') || '';
-    const cls = embed ? 'max-w-3xl mx-auto' : key.startsWith('trade') ? box.trade : box.contact;
+    const cls = embed ? (key === 'hero' ? 'w-full' : 'max-w-3xl mx-auto') : key.startsWith('trade') ? box.trade : box.contact;
     return `<div class="${cls}" data-ghl-form="${key}">${embed || fallback(es)}</div>`;
   });
 }

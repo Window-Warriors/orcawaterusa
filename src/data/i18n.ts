@@ -6,7 +6,8 @@ type NavItem = { label: string; href?: string; children?: Link[] };
 const en = {
   home: '/',
   contactUs: 'Contact Us',
-  contactHref: '/#contact',
+  contactHref: '/#get-started',
+  ctaLabel: 'Get Free Water Test',
   toggleMenu: 'Toggle menu',
   langSwitch: { label: '🇲🇽 ES', href: '/es/', aria: 'Language' },
   nav: [
@@ -62,13 +63,14 @@ const en = {
       { label: 'Warranty', href: '/warranty/' },
     ],
   },
-  callBar: { call: 'Call (281) 626-7059', sub: 'Free Water Test' },
+  callBar: { call: 'Call (281) 626-7059', callShort: 'Call Now', sub: 'Free Water Test' },
 };
 
 const es: typeof en = {
   home: '/es/',
   contactUs: 'Contáctanos',
   contactHref: '/es/#contact',
+  ctaLabel: 'Prueba de Agua Gratis',
   toggleMenu: 'Toggle menu',
   langSwitch: { label: '🇺🇸 EN', href: '/', aria: 'Idioma' },
   nav: [
@@ -124,7 +126,7 @@ const es: typeof en = {
       { label: 'Garantía', href: '/es/warranty/' },
     ],
   },
-  callBar: { call: 'Llama al (281) 626-7059', sub: 'Prueba de Agua Gratis' },
+  callBar: { call: 'Llama al (281) 626-7059', callShort: 'Llamar', sub: 'Prueba Gratis' },
 };
 
 export const t = (lang: Lang) => (lang === 'es' ? es : en);
