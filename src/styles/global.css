@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #243b7e;
+  --color-primary-dark: #1a2d61;
+  --color-secondary: #15a7e0;
+  --color-accent: #73c4ec;
+  --color-dark: #1a1a2e;
+}
+
+:root {
+  --primary: #243b7e;
+  --primary-dark: #1a2d61;
+  --secondary: #15a7e0;
+  --accent: #73c4ec;
+  --dark: #1a1a2e;
+  --light: #f8f9fa;
+  --white: #fff;
+  --gray-100: #f3f4f6;
+  --gray-600: #4b5563;
+  --gray-800: #1f2937;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  color: var(--gray-800);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.wave-bg { background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); }
+.glass-card {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  background: #fffffff2;
+  border: 1px solid #fff3;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg bg-primary px-8 py-4 font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-dark hover:shadow-lg;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-lg border-2 border-primary bg-white px-8 py-4 font-semibold text-primary transition-all duration-300 hover:bg-primary hover:text-white;
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center rounded-lg bg-accent px-8 py-4 font-semibold text-primary-dark transition-all duration-300 hover:-translate-y-0.5 hover:bg-secondary hover:text-white hover:shadow-lg;
+  }
+  .section-padding { @apply py-16 sm:py-20 md:py-28; }
+  .container-padding { @apply px-4 sm:px-6 lg:px-8 xl:px-12; }
+}
+
+.animate-fade-in { animation: fadeIn .6s ease-out forwards; }
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.stagger-1 { animation-delay: .1s; }
+.stagger-2 { animation-delay: .2s; }
+.stagger-3 { animation-delay: .3s; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--gray-100); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+@layer base {
+  input, textarea, select {
+    @apply w-full rounded-lg border border-gray-200 px-4 py-3 outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20;
+  }
+}

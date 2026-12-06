@@ -1,0 +1,157 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import type { Lang } from '../data/i18n';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: Lang;
+  /** canonical path, e.g. "/houston/" */
+  path?: string;
+  /** English path this page pairs with, for hreflang (defaults to path with /es removed) */
+  enPath?: string;
+  jsonLd?: object[];
+  /** canonical path when it differs from path */
+  canonical?: string;
+}
+
+const SITE = 'https://www.orcawaterusa.com';
+const { title, description, lang = 'en', jsonLd = [] } = Astro.props;
+const path = Astro.props.path ?? Astro.url.pathname;
+const enPath = Astro.props.enPath ?? (path.replace(/^\/es(\/|$)/, '/') || '/');
+const esPath = enPath === '/' ? '/es/' : '/es' + enPath;
+const canonical = SITE + (Astro.props.canonical ?? path);
+const ogImage = SITE + '/images/og-image.png';
+
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'PlumbingService',
+  '@id': 'https://orcawaterusa.com/#business',
+  name: 'Orca Water Co',
+  alternateName: 'Orca Water Houston',
+  description: 'Official Orca Water dealer serving Houston & The Houston Metro. Whole house water filtration, water softeners, and reverse osmosis systems.',
+  url: SITE,
+  telephone: '+12816267059',
+  email: 'support@orcawaterusa.com',
+  address: { '@type': 'PostalAddress', addressLocality: 'Houston', addressRegion: 'TX', addressCountry: 'US' },
+  geo: { '@type': 'GeoCoordinates', latitude: 29.7604, longitude: -95.3698 },
+  areaServed: ['Houston', 'Conroe', 'The Woodlands', 'Katy', 'Sugar Land', 'Spring', 'Pearland', 'Cypress'].map((name) => ({
+    '@type': 'City', name, containedInPlace: { '@type': 'State', name: 'TX' },
+  })),
+  serviceType: ['Water Filtration Installation', 'Water Softener Installation', 'Reverse Osmosis Systems', 'Well Water Treatment', 'Iron and Sulfur Removal', 'Whole House Water Filtration'],
+  priceRange: '$$',
+  openingHours: ['Mo-Fr 08:00-18:00', 'Sa 09:00-14:00'],
+  sameAs: ['https://g.page/r/Cd9m9fMkiffPEBM'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Water Treatment Services',
+    itemListElement: [
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Complete Home System', description: 'Whole-home filtration and softening with reverse osmosis' }, price: '3100.00', priceCurrency: 'USD' },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'HW800 AlkaPro 7-Stage Reverse Osmosis', description: '800 GPD tankless RO with alkaline filtration' }, price: '725.00', priceCurrency: 'USD' },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '5-Stage Reverse Osmosis', description: 'Under-sink drinking water system' }, price: '525.00', priceCurrency: 'USD' },
+    ],
+  },
+};
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Orca Water Co', url: SITE };
+const ld = [business, website, ...jsonLd];
+---
+<!doctype html>
+<html lang={lang} class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="any" href="/images/logo-tab.png" />
+  <link rel="apple-touch-icon" href="/images/logo-tab.png" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="author" content="Orca Water Co" />
+  <meta name="robots" content="index, follow" />
+  <meta name="googlebot" content="index, follow" />
+  <link rel="canonical" href={canonical} />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="alternate" hreflang="en" href={SITE + enPath} />
+  <link rel="alternate" hreflang="es" href={SITE + esPath} />
+  <link rel="alternate" hreflang="x-default" href={SITE + enPath} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.google.com" />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+  <!-- Google Search Console Verification (add your code) -->
+  <!-- <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE" /> -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Orca Water Co — Houston's Water Treatment Experts" />
+  <meta property="og:site_name" content="Orca Water Co" />
+  <meta property="og:locale" content={lang === 'es' ? 'es_MX' : 'en_US'} />
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content={canonical} />
+  <meta property="twitter:title" content={title} />
+  <meta property="twitter:description" content={description} />
+  <meta property="twitter:image" content={ogImage} />
+  <meta name="theme-color" content="#243b7e" />
+  <meta name="msapplication-TileColor" content="#243b7e" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  {ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+  <!-- Google Analytics 4 (the live site uses a placeholder ID; replace G-XXXXXXXXXX with the real one) -->
+  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  <!-- Meta Pixel Code -->
+  <script is:inline>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1732909397972490');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1732909397972490&ev=PageView&noscript=1" /></noscript>
+  <slot name="head" />
+</head>
+<body class="antialiased bg-white">
+  <Nav lang={lang} />
+  <slot />
+  <Footer lang={lang} />
+  <script is:inline>
+    // Conversion tracking (form submits, phone clicks, product clicks, scroll depth)
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('form').forEach(function (form) {
+        form.addEventListener('submit', function () {
+          if (typeof gtag !== 'undefined') {
+            gtag('event', 'form_submit', { event_category: 'engagement', event_label: 'contact_form', value: 1 });
+            gtag('event', 'generate_lead', { currency: 'USD', value: 50.0 });
+          }
+        });
+      });
+      document.querySelectorAll('a[href^="tel:"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (typeof gtag !== 'undefined') gtag('event', 'phone_click', { event_category: 'engagement', event_label: 'phone_number', value: 1 });
+        });
+      });
+      document.querySelectorAll('a[href*="/products/"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (typeof gtag !== 'undefined') gtag('event', 'select_content', { content_type: 'product', item_id: this.getAttribute('href') });
+        });
+      });
+      var fired = {};
+      window.addEventListener('scroll', function () {
+        var pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+        [25, 50, 75, 90].forEach(function (p) {
+          if (pct >= p && !fired[p]) {
+            fired[p] = true;
+            if (typeof gtag !== 'undefined') gtag('event', 'scroll_depth', { event_category: 'engagement', event_label: p + '%', value: p });
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
