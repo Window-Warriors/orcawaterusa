@@ -77,7 +77,7 @@ export function injectForms(body: string): string {
   return body.replace(/\{\{GHL_FORM:([\w-]+)\}\}/g, (_, key: string) => {
     const es = key.endsWith('-es');
     const embed = GHL_FORMS[key]?.trim() || (es ? GHL_FORMS['contact']?.trim() : '') || '';
-    const cls = key.startsWith('trade') ? box.trade : box.contact;
+    const cls = embed ? 'max-w-3xl mx-auto' : key.startsWith('trade') ? box.trade : box.contact;
     return `<div class="${cls}" data-ghl-form="${key}">${embed || fallback(es)}</div>`;
   });
 }

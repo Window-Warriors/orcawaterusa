@@ -6,7 +6,7 @@ type NavItem = { label: string; href?: string; children?: Link[] };
 const en = {
   home: '/',
   contactUs: 'Contact Us',
-  contactHref: '#contact',
+  contactHref: '/#contact',
   toggleMenu: 'Toggle menu',
   langSwitch: { label: '🇲🇽 ES', href: '/es/', aria: 'Language' },
   nav: [
