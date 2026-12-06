@@ -64,7 +64,7 @@ const box = {
 
 const fallback = (es: boolean) => `
 <div class="text-center py-6">
-  <h3 class="text-2xl font-bold text-gray-900 mb-3">${es ? 'Agenda tu prueba de agua gratis' : 'Schedule your free water test'}</h3>
+  <h3 class="text-2xl font-bold text-gray-900 mb-3">${es ? 'Agenda tu prueba de agua gratis' : 'Get your free water report'}</h3>
   <p class="text-gray-600 mb-6">${es ? 'Llámanos o escríbenos y te responderemos el mismo día.' : 'Call or email us and we’ll get back to you the same day.'}</p>
   <div class="flex flex-col sm:flex-row gap-3 justify-center">
     <a href="tel:+12816267059" class="btn-accent">${es ? 'Llama al' : 'Call'} (281) 626-7059</a>

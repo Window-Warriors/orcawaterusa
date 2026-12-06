@@ -7,7 +7,7 @@ const en = {
   home: '/',
   contactUs: 'Contact Us',
   contactHref: '/#get-started',
-  ctaLabel: 'Get Free Water Test',
+  ctaLabel: 'Get Free Water Report',
   toggleMenu: 'Toggle menu',
   langSwitch: { label: '🇲🇽 ES', href: '/es/', aria: 'Language' },
   nav: [
@@ -63,7 +63,7 @@ const en = {
       { label: 'Warranty', href: '/warranty/' },
     ],
   },
-  callBar: { call: 'Call (281) 626-7059', callShort: 'Call Now', sub: 'Free Water Test' },
+  callBar: { call: 'Call (281) 626-7059', callShort: 'Call Now', sub: 'Free Water Report' },
 };
 
 const es: typeof en = {
